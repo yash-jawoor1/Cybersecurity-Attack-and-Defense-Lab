@@ -72,3 +72,8 @@ Key Interview Takeaway
 - **NAT Breakage & Fixes:** NAT breaks protocols that embed IP addresses inside the Layer 7 payload (like **SIP**, **FTP**, and **IPsec**). This requires **Application Layer Gateways (ALG)** to inspect/rewrite payloads or **NAT Traversal (NAT-T)** to encapsulate traffic in UDP (e.g., UDP port 4500 for IPsec).
 - **IPv6 Impact:** IPv6 provides 2¹²⁸ addresses, eliminating the need for NAT for address conservation. End-to-end reachability is restored, and security relies strictly on stateful firewalls rather than NAT obscurity.
 
+**MAC (Media Access Control) address**
+
+A **MAC (Media Access Control) address** is a hardware-level identifier assigned to a **network interface controller** (NIC—the physical or virtual chip/adapter that connects a device to a network). It operates at **Layer 2 (Data Link layer)** of the OSI model and identifies a specific interface on a **local network segment** (such as an Ethernet LAN or Wi-Fi subnet).
+
+![[Pasted image 20261205144948.png]]
