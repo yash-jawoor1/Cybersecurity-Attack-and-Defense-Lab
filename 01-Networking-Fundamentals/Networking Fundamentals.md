@@ -189,3 +189,7 @@ The **three-way handshake** is the three-step startup process TCP uses to open a
 2. **SYN-ACK (Synchronize-Acknowledge):** If the server's target port is open and ready, it replies with both `SYN` and `ACK` flags set—acknowledging the client's `SYN` (`ACK = ISN_c + 1`) and sharing its own initial sequence number (`ISN_s`).
     
 3. **ACK (Acknowledge):** The client sends back an `ACK` packet (`ACK = ISN_s + 1`). The connection is now `ESTABLISHED`, and data transfer can begin.
+   
+   
+   
+   
