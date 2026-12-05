@@ -77,3 +77,115 @@ Key Interview Takeaway
 A **MAC (Media Access Control) address** is a hardware-level identifier assigned to a **network interface controller** (NIC—the physical or virtual chip/adapter that connects a device to a network). It operates at **Layer 2 (Data Link layer)** of the OSI model and identifies a specific interface on a **local network segment** (such as an Ethernet LAN or Wi-Fi subnet).
 
 ![[Pasted image 20261205144948.png]]
+### Definition & Purpose (The "What" and "Why")
+
+A **MAC (Media Access Control) address** is a built-in hardware ID given to a device's network part (the chip or adapter that connects it to Wi-Fi or Ethernet).
+
+  - **What it does:** It identifies a specific network connection on a **local network** (like your home Wi-Fi or an office cable network) at **Layer 2 (the Data Link layer)**.
+    
+- **Why we need it:** An **IP address** helps find a device across different networks (like across the internet), while a **MAC address** helps deliver data locally from one device to the very next device on the same network—like a street name or apartment number once you reach the right building.
+    
+    ### Example
+
+A typical MAC address looks like this:
+
+`00:1A:3F:F1:4C:C6`  
+
+It has **48 bits** (6 pairs of hexadecimal characters: `0-9` and `A-F`).  
+
+- **First half (`00:1A:3F`):** Called the **OUI** (Organizationally Unique Identifier). It shows **who made** the network hardware (assigned by the IEEE to hardware makers).
+    
+- **Second half (`F1:4C:C6`):** Identifies that **specific network interface** made by that company.    
+
+_(Note: Most modern phones and laptops also use a **random or temporary MAC address** on Wi-Fi so public networks cannot easily track them over time.)_
+
+### Core Mechanism / Architecture (How It Works Under the Hood)
+
+1. **Data is packed into a "frame":** When your device sends data on a local network, it wraps the message in a Layer 2 frame that includes **your MAC address** (source) and **the next device's MAC address** (destination—often your router or another device on the same network).
+    
+2. **Switches learn MAC addresses:** A network switch watches which MAC address sends data into which cable/port. It saves that in a **MAC address table** so it knows where to send future frames without bothering every other device.
+    
+3. **ARP connects IP to MAC:** On IPv4 networks, your device might know a target's **IP address**, but not its **MAC address**. It uses **ARP (Address Resolution Protocol)** to ask on the local network: _"Who has this IP? Tell me your MAC address."_
+    
+4. **Routers swap MAC addresses at each hop:** When data goes to another network (like a website on the internet), the frame goes to your **router** first. The router removes the old Layer 2 frame, creates a new one with **its own MAC address** as the sender, and sets **the next hop's MAC address** as the receiver. Your original MAC address does not travel across the internet.
+   
+   
+## TCP (Transmission Control Protocol)
+
+### Definition & Purpose (The "What" and "Why")
+
+**TCP** is a **Layer 4 (Transport layer)** protocol that sends data reliably and in the exact right order between two devices.  
+
+- **What it does:** It establishes a connection first, tracks every piece of data sent, checks for errors, and resends anything that gets lost.
+    
+- **Why we need it:** Networks can drop packets or deliver them out of order. When loading a web page, downloading a file, or sending an email, a single missing byte can break the file or message.   
+
+### Example
+
+- **Web browsing (HTTPS), file transfers (SFTP), and email (IMAP/SMTP):** If part of a webpage image packet drops on the network, TCP asks for that missing piece again so the page finishes cleanly instead of showing broken or scrambled data.
+    
+
+### Core Mechanism / Architecture (How It Works Under the Hood)
+
+1. **Connection setup:** Two devices complete a handshake first so both know the connection is active and ready.
+    
+2. **Segmentation & sequence numbers:** TCP splits big data into smaller **segments** and numbers each byte (`SEQ`) so the receiver can put them back in order.
+    
+3. **Acknowledgments & retransmissions:** The receiver sends back `ACK` messages confirming what arrived. If the sender's timer expires before an `ACK` arrives, TCP assumes the segment was lost and **retransmits** it.
+    
+4. **Flow & congestion control:** TCP adjusts sending speed so it does not overwhelm a slow receiver or a crowded network link, then closes the connection cleanly when finished.
+    
+
+## UDP (User Datagram Protocol)
+
+### Definition & Purpose (The "What" and "Why")
+
+**UDP** is a **Layer 4 (Transport layer)** protocol that sends independent messages (**datagrams**) quickly without setting up a connection or guaranteeing delivery.
+
+  
+
+- **What it does:** It wraps data with source and destination **ports** plus a basic checksum and fires it off immediately.
+    
+- **Why we need it:** Waiting for acknowledgments and resending old data adds delay (**latency**). For real-time or lightweight traffic, speed matters more than recovering a lost packet from a second ago.
+    
+
+### Example
+
+- **Live video/voice calls, online multiplayer games, and DNS lookups:** In a live voice call, if a tiny audio packet drops, skipping it and playing the next moment is much better than freezing the call for half a second to fetch old audio.
+    
+
+### Core Mechanism / Architecture (How It Works Under the Hood)
+
+1. **Connectionless send:** The sender simply sends UDP datagrams to the target IP and port—no handshake happens first.
+    
+2. **Minimal header:** UDP uses a tiny header (8 bytes) with just source port, destination port, length, and checksum, keeping overhead low.
+    
+3. **Best-effort delivery:** The sender does not wait for `ACK`s, does not track packet order on its own, and does not resend lost datagrams.
+    
+4. **Application handles the rest:** If reliability or ordering is needed over UDP (such as in QUIC), the application or upper protocol handles it rather than UDP itself.
+    
+
+## Three-Way Handshake
+
+### Definition & Purpose (The "What" and "Why")
+
+The **three-way handshake** is the three-step startup process TCP uses to open a connection between a **client** and a **server** before sending application data.
+
+- **What it does:** Both sides agree to talk, verify the other side is reachable, and pick starting **sequence numbers** for tracking data.
+    
+- **Why we need it:** A one-way message does not prove both sides can send and receive cleanly. Three steps confirm bidirectional reachability and sync sequence numbers safely.
+    
+    ![[Pasted image 20261205150040.png]]
+
+### Example
+
+- **Opening a website or SSH session:** Before your browser sends an HTTP request or your terminal starts an interactive shell, it runs `SYN` → `SYN-ACK` → `ACK` to establish the TCP session.
+    
+
+### Core Mechanism / Architecture (How It Works Under the Hood)
+
+1. **SYN (Synchronize):** The client sends a TCP packet with the `SYN` flag set and its initial sequence number (`ISN_c`) to ask to connect.
+    
+2. **SYN-ACK (Synchronize-Acknowledge):** If the server's target port is open and ready, it replies with both `SYN` and `ACK` flags set—acknowledging the client's `SYN` (`ACK = ISN_c + 1`) and sharing its own initial sequence number (`ISN_s`).
+    
+3. **ACK (Acknowledge):** The client sends back an `ACK` packet (`ACK = ISN_s + 1`). The connection is now `ESTABLISHED`, and data transfer can begin.
