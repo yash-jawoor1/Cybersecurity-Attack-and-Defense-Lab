@@ -191,6 +191,8 @@
   },
   "active": "71191bdd161be38c",
   "lastOpenFiles": [
+    "Greenshot/readme.txt",
+    "Greenshot/license.txt",
     "Pasted image 20261205153739.png",
     "Pasted image 20261205150040.png",
     "Pasted image 20261205144948.png",
@@ -204,7 +206,6 @@
     "Greenshot/Plugins/Office",
     "Greenshot/Plugins/Imgur",
     "Greenshot/Plugins/ExternalCommand",
-    "Greenshot/Plugins",
     "README.md",
     "01-Networking-Fundamentals/Networking Fundamentals.md",
     "Welcome.md"
