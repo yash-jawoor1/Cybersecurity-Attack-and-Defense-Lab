@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Welcome.md",
+                "file": "01-Networking-Fundamentals/Networking Fundamentals.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Welcome"
+              "title": "Networking Fundamentals"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Welcome.md",
+                "file": "01-Networking-Fundamentals/Networking Fundamentals.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Welcome.md",
+                "file": "01-Networking-Fundamentals/Networking Fundamentals.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Welcome.md",
+                "file": "01-Networking-Fundamentals/Networking Fundamentals.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -185,11 +185,25 @@
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "bases:Create new base": false,
+      "obsidian-git:Open Git source control": false
     }
   },
   "active": "71191bdd161be38c",
   "lastOpenFiles": [
+    "Greenshot/Plugins/Win10/Microsoft.Toolkit.Uwp.Notifications.dll",
+    "Greenshot/Plugins/Win10/Greenshot.Plugin.Win10.dll",
+    "Greenshot/Plugins/Office/Greenshot.Plugin.Office.dll",
+    "Greenshot/Plugins/Imgur/Greenshot.Plugin.Imgur.dll",
+    "Greenshot/Plugins/ExternalCommand/Greenshot.Plugin.ExternalCommand.dll",
+    "Greenshot/Plugins/Win10",
+    "Greenshot/Plugins/Office",
+    "Greenshot/Plugins/Imgur",
+    "Greenshot/Plugins/ExternalCommand",
+    "Greenshot/Plugins",
+    "Greenshot/Languages/Plugins/ExternalCommand/language_externalcommand-zh-TW.xml",
+    "README.md",
+    "01-Networking-Fundamentals/Networking Fundamentals.md",
     "Welcome.md"
   ]
 }
