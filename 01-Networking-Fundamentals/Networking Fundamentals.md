@@ -23,6 +23,24 @@
 **Public vs. Private IP**
 
 > _"Public IPs are globally unique and routable across the internet, whereas RFC 1918 private IPs are reused across millions of internal networks and are dropped by internet edge routers. Because private IPs cannot route externally, edge devices use NAT to bridge private LANs to the public internet."_
+> 
+> 
+> **Public IPv4 addresses** do not sit in one single continuous block—they are **every valid IPv4 address outside the private and special-purpose reserved ranges** (across legacy Classes A, B, and C).
+
+Here is the exact **Public IPv4 Address Range Table** by legacy class, showing which addresses are **Public** vs. **Private/Reserved**:
+
+Public IPv4 Address Ranges (By Class)
+
+|Legacy Class|Full Range|Public IPv4 Ranges|Excluded Private / Reserved Ranges|
+|---|---|---|---|
+|**Class A** (`/8`)|`1.0.0.0` – `126.255.255.255`|`1.0.0.0` – `9.255.255.255`  <br>`11.0.0.0` – `100.63.255.255`  <br>`100.128.0.0` – `126.255.255.255`|`0.0.0.0/8` (Default/This network)  <br>`10.0.0.0/8` (Private RFC 1918)  <br>`100.64.0.0/10` (CGNAT)  <br>`127.0.0.0/8` (Loopback)|
+|**Class B** (`/16`)|`128.0.0.0` – `191.255.255.255`|`128.0.0.0` – `169.253.255.255`  <br>`169.255.0.0` – `172.15.255.255`  <br>`172.32.0.0` – `191.255.255.255`|`169.254.0.0/16` (APIPA / Link-local)  <br>`172.16.0.0/12` (Private RFC 1918)|
+|**Class C** (`/24`)|`192.0.0.0` – `223.255.255.255`|`192.0.0.0` – `192.167.255.255`  <br>`192.169.0.0` – `223.255.255.255`|`192.168.0.0/16` (Private RFC 1918)  <br>_(plus small test/doc blocks like `192.0.2.0/24`)_|
+|**Class D & E**|`224.0.0.0` – `255.255.255.255`|**None**|`224.0.0.0/4` (Multicast)  <br>`240.0.0.0/4` (Reserved / Experimental)|
+
+Key Interview Takeaway
+
+> _"Public IPv4 addresses span from `1.0.0.0` to `223.255.255.255`, excluding the RFC 1918 private blocks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) and special-use ranges like `127.0.0.0/8` (loopback), `169.254.0.0/16` (APIPA), and `100.64.0.0/10` (CGNAT)."_
 
 ---
 
