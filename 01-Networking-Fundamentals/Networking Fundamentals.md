@@ -231,3 +231,78 @@ The **three-way handshake** is the three-step startup process TCP uses to open a
       
       
       
+      
+      
+  
+
+**OSI Model**
+
+### 1. What
+
+The **OSI (Open Systems Interconnection) model** is a **7-layer conceptual framework** that breaks down how data moves from one application on a device to another application across a network:
+
+  
+
+- **Layers 1–2 (Physical & Data Link):** Raw signals/cables (`Cat6`, Wi-Fi) and local hop delivery using **MAC addresses** and switches on the same network segment.
+    
+- **Layer 3 (Network):** Logical addressing and routing between different networks using **IP addresses** and routers.
+    
+- **Layer 4 (Transport):** End-to-end delivery, reliability/ordering (`TCP`) vs. speed (`UDP`), and **ports** to reach the right process.
+    
+- **Layers 5–7 (Session, Presentation, Application):** Managing sessions/dialogs, formatting/encoding/encryption (`JPEG`, `TLS`), and user/app protocols (`HTTP`, `SMTP`, `DNS`).
+    
+
+### 2. Why
+
+- **Common language across vendors:** A network card, switch, router, firewall, and web app can be built by completely different companies and still work together because each layer has a clear job.
+    
+- **Fast root-cause isolation:** When something breaks—or gets attacked—you don't guess randomly. You check layer by layer: _Is the link/cable up (L1–L2)? Can I route to the IP (L3)? Is the port open/unblocked (L4)? Or is the app/TLS/HTTP failing (L5–L7)?_
+    
+- **Clearer security boundaries:** Firewalls, IDS/IPS, proxies, and WAFs operate at different layers, so knowing the layer tells you _where_ a control applies and _what_ it can see.
+    
+
+### 3. Example (Opening a Website in Your Browser)
+
+Suppose you open `[https://example.com](https://example.com)`:
+
+  
+
+- **Layer 7–5:** Your browser prepares an **HTTPS** request (app protocol + encryption/formatting + session state).
+    
+- **Layer 4:** **TCP** splits it into segments and attaches **Destination Port `443`** plus a temporary **source port**.
+    
+- **Layer 3:** **IP** adds your source IP and `example.com`'s destination IP so routers can forward packets across networks.
+    
+- **Layer 2–1:** **Ethernet/Wi-Fi** wraps the packet in a **frame** with **MAC addresses** (starting with your local gateway/router's MAC) and sends it out as electrical/optical/radio signals.
+    
+
+### 4. Architecture (How Data Flows & Wraps)
+
+Plaintext
+
+```
+  SENDER                                                   RECEIVER
+[App / L7–L5]  Data                                     [App / L7–L5]
+      │                                                         ▲
+      ▼  + Transport Header (TCP/UDP + Ports)                 │ - Strip L4
+[Transport / L4] Segment / Datagram                     [Transport / L4]
+      │                                                         ▲
+      ▼  + Network Header (IP Addresses)                      │ - Strip L3
+ [Network / L3]  Packet                                   [Network / L3]
+      │                                                         ▲
+      ▼  + Data Link Header & Trailer (MAC Addresses)         │ - Strip L2
+[Data Link / L2] Frame                                   [Data Link / L2]
+      │                                                         ▲
+      ▼  Bits (Cable / Signal)                                │ - Read Bits
+ [Physical / L1] ═══════════════════════►                [Physical / L1]
+```
+
+- **Going down = Encapsulation:** Each layer wraps the payload from above in its own header (and sometimes trailer) before passing it down.
+    
+- **Going up = Decapsulation:** Each layer on the receiving host reads and strips its own header until the clean data reaches the application.
+    
+
+> _"I use the OSI model mainly as a troubleshooting and architecture map—wrapping data goes down from app logic and ports to IP routing and MAC frames/signals on the wire, and when a connection fails, checking layers bottom-up or top-down quickly shows whether the issue is link, routing, port/firewall, or application."_
+> 
+
+
