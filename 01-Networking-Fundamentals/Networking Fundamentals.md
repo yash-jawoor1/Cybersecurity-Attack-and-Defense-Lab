@@ -192,4 +192,6 @@ The **three-way handshake** is the three-step startup process TCP uses to open a
    
    
    
+   ![[Pasted image 20261205153739.png]]
+   
    
