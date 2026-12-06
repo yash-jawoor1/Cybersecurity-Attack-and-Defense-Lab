@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-Networking-Fundamentals/Networking Fundamentals.md",
+                "file": "02-Lab-Infrastructure-and-Tooling/The 5 Stages.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Networking Fundamentals"
+              "title": "The 5 Stages"
             }
           }
         ]
@@ -191,6 +191,8 @@
   },
   "active": "71191bdd161be38c",
   "lastOpenFiles": [
+    "01-Networking-Fundamentals/Networking Fundamentals.md",
+    "02-Lab-Infrastructure-and-Tooling/The 5 Stages.md",
     "Greenshot/readme.txt",
     "Greenshot/license.txt",
     "Pasted image 20261205153739.png",
@@ -205,9 +207,7 @@
     "Greenshot/Plugins/Win10",
     "Greenshot/Plugins/Office",
     "Greenshot/Plugins/Imgur",
-    "Greenshot/Plugins/ExternalCommand",
     "README.md",
-    "01-Networking-Fundamentals/Networking Fundamentals.md",
     "Welcome.md"
   ]
 }
