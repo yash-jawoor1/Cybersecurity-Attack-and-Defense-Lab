@@ -43,3 +43,14 @@ Ethical hacking follows a structured cycle so testers find and fix security weak
 
 > _"The five stages of ethical hacking—reconnaissance, scanning and enumeration, gaining access, maintaining access, and covering tracks—show how an attack progresses step by step. In defensive or SOC work, knowing this cycle helps you spot early warning signs during recon and scanning before an attacker reaches exploitation or persistence."_
 
+
+![[Pasted image 20261206182919.png]]
+
+
+![[Pasted image 20261206182935.png]]
+
+
+
+
+![[Pasted image 20261206183000.png]]
+
