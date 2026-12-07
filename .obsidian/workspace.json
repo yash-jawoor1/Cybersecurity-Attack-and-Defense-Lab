@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03-Recon-and-Enumeration/Untitled.md",
+                "file": "03-Recon-and-Enumeration/Kioptrix.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Untitled"
+              "title": "Kioptrix"
             }
           }
         ]
@@ -189,20 +189,21 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "71191bdd161be38c",
+  "active": "7d9d741db8e68e36",
   "lastOpenFiles": [
-    "02-Lab-Infrastructure-and-Tooling/The 5 Stages.md",
-    "03-Recon-and-Enumeration/Untitled.md",
+    "03-Recon-and-Enumeration/Arp-scan.png",
     "Pasted image 20261206183000.png",
     "Pasted image 20261206182935.png",
     "Pasted image 20261206182919.png",
-    "01-Networking-Fundamentals/Networking Fundamentals.md",
-    "Greenshot/readme.txt",
-    "Greenshot/license.txt",
     "Pasted image 20261205153739.png",
     "Pasted image 20261205150040.png",
     "Pasted image 20261205144948.png",
     "Pasted image 20261205132542.png",
+    "03-Recon-and-Enumeration/Kioptrix.md",
+    "02-Lab-Infrastructure-and-Tooling/The 5 Stages.md",
+    "01-Networking-Fundamentals/Networking Fundamentals.md",
+    "Greenshot/readme.txt",
+    "Greenshot/license.txt",
     "Greenshot/Plugins/Win10/Microsoft.Toolkit.Uwp.Notifications.dll",
     "Greenshot/Plugins/Win10/Greenshot.Plugin.Win10.dll",
     "Greenshot/Plugins/Office/Greenshot.Plugin.Office.dll",
