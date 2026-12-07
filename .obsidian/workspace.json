@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02-Lab-Infrastructure-and-Tooling/The 5 Stages.md",
+                "file": "03-Recon-and-Enumeration/Untitled.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "The 5 Stages"
+              "title": "Untitled"
             }
           }
         ]
@@ -191,11 +191,12 @@
   },
   "active": "71191bdd161be38c",
   "lastOpenFiles": [
+    "02-Lab-Infrastructure-and-Tooling/The 5 Stages.md",
+    "03-Recon-and-Enumeration/Untitled.md",
     "Pasted image 20261206183000.png",
     "Pasted image 20261206182935.png",
     "Pasted image 20261206182919.png",
     "01-Networking-Fundamentals/Networking Fundamentals.md",
-    "02-Lab-Infrastructure-and-Tooling/The 5 Stages.md",
     "Greenshot/readme.txt",
     "Greenshot/license.txt",
     "Pasted image 20261205153739.png",
