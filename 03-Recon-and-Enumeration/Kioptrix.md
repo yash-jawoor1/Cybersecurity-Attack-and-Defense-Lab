@@ -295,3 +295,32 @@ From this reconnaissance exercise, I learned how to:
     
 
 **My takeaway:** Reconnaissance is the foundation of penetration testing. Before attempting exploitation, I need to understand what services are running, how they are configured, and which weaknesses can be verified.
+
+
+---
+date: 2026-12-07
+target: 192.168.1.139
+port: 80
+tool: nikto v2.6.1
+status: partial (stopped at ~46%, 20 errors)
+tags:
+  - pentest-notes
+  - web-enum
+  - nikto
+  - kioptrix
+---
+
+# Web Enumeration (`http://192.168.1.139:80`) — Nikto
+
+## Scan Summary
+* **Command:** `nikto -h http://192.168.1.139`
+* **Duration:** `415s` (`17:01:31`–`17:08:26` GMT-5)
+* **Result:** `3,324` requests (~46%), `19` items reported, terminated after `20` read errors (`error reading HTTP response`).
+
+## Key Findings
+* **Server Stack:** `Apache/1.3.20 (Unix) (Red-Hat/Linux) mod_ssl/2.8.4 OpenSSL/0.9.6b` — legacy build with multiple historical buffer overflow / DoS advisories (`[800018]`, `[800022]`, `[800023]`, `[800132]`).
+* **ETag Inode Leak (`CVE-2003-1418`):** `/` leaks inode `34821`, size `2890`, mtime `2001-09-05`.
+* **Directories & Indexing (`CWE-548`):** Directory listing found on `/manual/` and `/icons/`; `/usage/` indicates possible Webalizer (`CVE-2001-0835`).
+* **HTTP `TRACE`:** Enabled (`GET, HEAD, OPTIONS, TRACE`) — potential XST risk.
+* **Headers:** Missing modern headers (`CSP`, `HSTS`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) — expected given server era; weight risk accurately.
+
